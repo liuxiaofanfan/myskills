@@ -18,14 +18,29 @@
 
 ## 安装
 
-将某个技能文件夹复制到以下任一位置：
+### 第一步：获取技能
+
+**方式一：git clone（推荐，方便以后更新）**
+
+```bash
+git clone https://github.com/liuxiaofanfan/myskills.git
+cd myskills
+```
+
+**方式二：下载 zip**
+
+在仓库页面点击「Code → Download ZIP」，下载后解压，进入解压出的 `myskills` 目录。
+
+### 第二步：复制到 skills 目录
+
+将技能文件夹复制到以下任一位置：
 
 | 位置 | 生效范围 |
 |------|---------|
 | `~/.claude/skills/` | 所有项目生效 |
 | `<项目>/.claude/skills/` | 仅该项目生效 |
 
-例如安装「周报分析」技能：
+以安装「周报分析」技能为例：
 
 ```bash
 # 用户级安装（所有项目可用）
@@ -35,7 +50,20 @@ cp -r weekly-report-analyzer ~/.claude/skills/
 cp -r weekly-report-analyzer <你的项目>/.claude/skills/
 ```
 
-重启 Claude Code 后，输入「周报分析」即可触发。
+> 注意：技能必须连同内部的 `references/`、`scripts/` 一起整体复制，不能只复制 SKILL.md 单个文件。
+
+### 第三步：重启生效
+
+重启 Claude Code，输入「周报分析」即可触发。
+
+### 更新技能
+
+获取最新版本后，重新执行第二步覆盖即可：
+
+```bash
+cd myskills && git pull      # 方式一：拉取最新
+# 然后重新 cp -r 覆盖到 skills 目录
+```
 
 ## 目录结构
 
