@@ -18,20 +18,29 @@
 
 ## 安装
 
-### 第一步：获取技能
+### 方式一：npx skills add（推荐）
 
-**方式一：git clone（推荐，方便以后更新）**
+使用 Skills CLI 一键安装（需已安装 Node.js）：
+
+```bash
+# 用户级安装（所有项目可用）
+npx skills add liuxiaofanfan/myskills --skill weekly-report-analyzer -g -y
+```
+
+> `-g` 表示全局（用户级）安装，`-y` 跳过确认提示。
+
+### 方式二：手动安装（git clone / 下载 zip）
+
+**1. 获取技能**
 
 ```bash
 git clone https://github.com/liuxiaofanfan/myskills.git
 cd myskills
 ```
 
-**方式二：下载 zip**
+或：仓库页面点击「Code → Download ZIP」下载后解压。
 
-在仓库页面点击「Code → Download ZIP」，下载后解压，进入解压出的 `myskills` 目录。
-
-### 第二步：复制到 skills 目录
+**2. 复制到 skills 目录**
 
 将技能文件夹复制到以下任一位置：
 
@@ -40,41 +49,45 @@ cd myskills
 | `~/.claude/skills/` | 所有项目生效 |
 | `<项目>/.claude/skills/` | 仅该项目生效 |
 
-以安装「周报分析」技能为例：
-
 ```bash
 # 用户级安装（所有项目可用）
-cp -r weekly-report-analyzer ~/.claude/skills/
+cp -r skills/weekly-report-analyzer ~/.claude/skills/
 
 # 或项目级安装
-cp -r weekly-report-analyzer <你的项目>/.claude/skills/
+cp -r skills/weekly-report-analyzer <你的项目>/.claude/skills/
 ```
 
 > 注意：技能必须连同内部的 `references/`、`scripts/` 一起整体复制，不能只复制 SKILL.md 单个文件。
 
-### 第三步：重启生效
+**3. 重启生效**
 
 重启 Claude Code，输入「周报分析」即可触发。
 
 ### 更新技能
 
-获取最新版本后，重新执行第二步覆盖即可：
-
 ```bash
-cd myskills && git pull      # 方式一：拉取最新
-# 然后重新 cp -r 覆盖到 skills 目录
+# 方式一：npx skills update
+npx skills update
+
+# 方式二：手动拉取后重新覆盖
+cd myskills && git pull
+cp -r skills/weekly-report-analyzer ~/.claude/skills/
 ```
 
 ## 目录结构
 
 ```
 myskills/
-├── weekly-report-analyzer/        # 周报分析技能
-│   ├── SKILL.md                   # 技能主文件（流程 + 触发词）
-│   ├── references/
-│   │   └── scoring-rules.md       # 评分规则库（可迭代）
-│   └── scripts/
-│       ├── parse_xlsx.py          # xlsx 本地解析
-│       └── build_report.py        # Word 报告生成
-└── (未来更多技能)
+├── skills/
+│   └── weekly-report-analyzer/     # 周报分析技能
+│       ├── SKILL.md                # 技能主文件（流程 + 触发词）
+│       ├── references/
+│       │   └── scoring-rules.md    # 评分规则库（可迭代）
+│       └── scripts/
+│           ├── parse_xlsx.py       # xlsx 本地解析
+│           └── build_report.py     # Word 报告生成
+├── LICENSE                         # MIT 协议
+└── README.md
 ```
+
+> 目录结构遵循 skills.sh 生态规范（`skills/<技能名>/SKILL.md`），后续新增技能只需在 `skills/` 下新建子目录。
